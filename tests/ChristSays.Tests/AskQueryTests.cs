@@ -45,7 +45,7 @@ public class AskQueryTests
     [Fact]
     public void Words_drop_apostrophes_and_punctuation()
     {
-        Assert.Equal(["dont", "know", "what", "to", "do"], AskQuery.Words("Don't know what to do..."));
+        Assert.Equal(new[] { "dont", "know", "what", "to", "do" }, AskQuery.Words("Don't know what to do..."));
     }
 
     [Fact]

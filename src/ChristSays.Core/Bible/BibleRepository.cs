@@ -51,7 +51,7 @@ public sealed class BibleRepository(Db db)
 
         var verses = await RangeAsync(conn, BibleBooks.VerseId(info.BookId, chapter, 0), BibleBooks.VerseId(info.BookId, chapter, 999));
         return new ChapterDto(
-            ToBook(info.BookId, info.Code, info.Name, info.Slug, info.Testament, chapters.Value),
+            ToBook(info.BookId, info.Code, info.Name, info.Slug, info.Testament, chapters),
             chapter,
             chapter > 1 ? chapter - 1 : null,
             chapter < chapters ? chapter + 1 : null,

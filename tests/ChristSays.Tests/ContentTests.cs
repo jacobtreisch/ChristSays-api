@@ -59,7 +59,7 @@ public class ContentTests
     {
         var john = BibleBooks.FromCode("JHN")!;
         var id = BibleBooks.VerseId(john.BookId, 14, 27);
-        Assert.Equal((john.BookId, 14, 27), BibleBooks.Split(id));
+        Assert.Equal(((int)john.BookId, 14, 27), BibleBooks.Split(id));
         Assert.Equal("JHN", BibleBooks.FromSlug("john")!.Code);
         Assert.Equal(66, BibleBooks.All.Count);
     }

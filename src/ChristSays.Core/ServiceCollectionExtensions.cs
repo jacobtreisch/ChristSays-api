@@ -12,6 +12,7 @@ using ChristSays.Core.Email;
 using ChristSays.Core.Jobs;
 using ChristSays.Core.Prayers;
 using ChristSays.Core.Saved;
+using ChristSays.Core.Wall;
 
 namespace ChristSays.Core;
 
@@ -55,6 +56,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<AskService>();
         services.AddScoped<PrayerService>();
         services.AddScoped<SavedService>();
+        services.AddScoped<WallService>();
         return services;
     }
 

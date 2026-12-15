@@ -124,6 +124,7 @@ Optional:
 | `Bible__SourceUrl` | the eBible.org engwebp zip | Where to load it from: a URL or a file path |
 | `App__RequireVerifiedEmail` | `false` | `true` blocks email/password sign-in until the email is confirmed |
 | `App__EnableDocs` | `false` | `true` serves API docs at `/docs` and `/openapi/v1.json` |
+| `App__ModerationEmail` | empty | Where to email when a prayer wall post is reported. Needs the email settings above. |
 | `Jwt__AccessTokenMinutes` / `Jwt__RefreshTokenDays` | `60` / `90` | Token lifetimes |
 
 ### Make yourself an admin
@@ -134,7 +135,21 @@ Sign up in the app, then run on the database:
 UPDATE Users SET IsAdmin = true WHERE EmailNormalized = 'your-email@example.com';
 ```
 
-Sign out and back in. The only admin endpoint for now is `POST /api/v1/admin/bible/import`.
+Sign out and back in. The admin endpoints are `POST /api/v1/admin/bible/import` and the prayer wall ones below.
+
+### The prayer wall and reports
+
+People post short prayer requests (with their first name, or anonymously) and others tap "Praying". There are
+no comments. Apple requires a way to report posts and block people in any app where people post, and expects
+reports to be acted on within a day, so:
+
+- A post is checked before it goes up: no links, no phone numbers, no swearing (`WallFilter.cs` has the word list),
+  at most 500 characters and 5 posts a day per person.
+- Reporting a post hides it from the person who reported it straight away, and from everyone once 3 people report it.
+- Blocking someone hides their posts from you and yours from them. People can undo a block from their profile.
+- With `App__ModerationEmail` set, each report sends you an email.
+- As an admin, `GET /api/v1/admin/wall/reports` lists reported posts you haven't reviewed. Then
+  `POST /api/v1/admin/wall/{postId}/keep` puts it back for good, or `POST /api/v1/admin/wall/{postId}/remove` takes it down.
 
 ## 4. Things you need to set up yourself
 

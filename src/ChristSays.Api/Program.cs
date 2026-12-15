@@ -126,6 +126,7 @@ api.MapAccountEndpoints();
 api.MapContentEndpoints();
 api.MapPrayerEndpoints();
 api.MapSavedEndpoints();
+api.MapWallEndpoints();
 api.MapAdminEndpoints();
 
 await app.RunAsync();

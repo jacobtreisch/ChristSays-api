@@ -20,7 +20,7 @@ This is a first testable version, not a store release. See "Before a real releas
 | `src/ChristSays.Api` | The HTTP API (`/api/v1/...`), sign-in, and the background Bible import |
 | `src/ChristSays.Core` | Everything else: database access, the Bible importer, Ask, prayers, email |
 | `src/ChristSays.Core/Data/Migrations` | SQL migrations, run automatically at startup |
-| `src/ChristSays.Core/Content/daily-sayings.json` | The 72 daily sayings, each with a reflection and a prayer |
+| `src/ChristSays.Core/Content/daily-sayings.json` | The 366 daily sayings (a full year), each with a reflection and a prayer |
 | `src/ChristSays.Core/Content/topics.json` | The 22 Ask the Gospels topics (anxiety, grief, money...) with their passages |
 | `tests/ChristSays.Tests` | Unit tests, plus API tests that run against a real Postgres database |
 | `sql/create-database-and-user.sql` | One-time script to add the database and login on the shared Postgres server |
@@ -201,7 +201,7 @@ about money and rent" is Money, not Anxiety). The topic's hand-picked passages c
 verses of Jesus's words from a Postgres full-text search, Gospels ranked a little higher. Only the letters a-z
 reach the search query, so nothing typed can break it.
 
-**Daily saying.** Day 1 is 2026-01-01 and each day takes the next of the 72 sayings, round and round. Add sayings
+**Daily saying.** Day 1 is 2026-01-01 and each day takes the next of the 366 sayings, round and round. Add sayings
 to the JSON file and the cycle gets longer; everyone sees the same one on the same day.
 
 ## Running it on your machine
@@ -230,7 +230,7 @@ The API tests load two small chapters from a built-in fixture, so they don't nee
 
 ## Before a real release
 
-- Read over the 72 reflections and prayers, and the topic passages.
+- Read over the 366 reflections and prayers, and the topic passages.
 - Remove `host.exp.Exponent` from `Apple__ClientIds`.
 - Decide whether to require email verification (`App__RequireVerifiedEmail`).
 - A privacy policy page (stores need one; the API already supports `DELETE /api/v1/me`). Prayers are private to

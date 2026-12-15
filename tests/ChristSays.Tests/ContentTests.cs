@@ -10,7 +10,7 @@ public class ContentTests
     [Fact]
     public void Every_daily_saying_points_at_a_real_gospel_passage()
     {
-        Assert.True(ContentLibrary.Sayings.Count >= 60);
+        Assert.Equal(366, ContentLibrary.Sayings.Count); // a year of days, leap day included
         foreach (var s in ContentLibrary.Sayings)
         {
             var r = s.Reference;

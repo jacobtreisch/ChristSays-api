@@ -46,6 +46,8 @@ public sealed class AppOptions
     /// <summary>Public address of this API, used in email links, e.g. https://api.christsays.com</summary>
     public string PublicBaseUrl { get; set; } = "http://localhost:8080";
     public bool RequireVerifiedEmail { get; set; } = false;
+    /// <summary>Where to email when a prayer wall post is reported. Empty means no email (reports are still kept).</summary>
+    public string ModerationEmail { get; set; } = "";
 }
 
 public sealed class BibleOptions

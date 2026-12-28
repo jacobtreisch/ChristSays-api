@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using ChristSays.Api.Endpoints;
+using ChristSays.Api.Telemetry;
 using ChristSays.Core;
 using ChristSays.Core.Auth;
 using ChristSays.Core.Common;
@@ -22,6 +23,9 @@ if (args.Contains("--healthcheck"))
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
+
+// Errors and logs to PostHog. Does nothing without PostHog__ApiKey.
+builder.AddPostHogTelemetry();
 
 builder.Services.AddChristSaysCore(config);
 if (!args.Contains("--migrate-only")) builder.Services.AddChristSaysJobs();

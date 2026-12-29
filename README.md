@@ -127,6 +127,24 @@ Optional:
 | `App__ModerationEmail` | empty | Where to email when a prayer wall post is reported. Needs the email settings above. |
 | `Jwt__AccessTokenMinutes` / `Jwt__RefreshTokenDays` | `60` / `90` | Token lifetimes |
 
+For errors and logs in PostHog (skip and nothing is sent):
+
+| Variable | Value |
+| --- | --- |
+| `PostHog__ApiKey` | The PostHog project token (starts with `phc_`), from PostHog > Settings > Project |
+| `PostHog__Host` | `https://us.i.posthog.com` for a US project (the default) or `https://eu.i.posthog.com` for an EU project |
+
+With the key set, the API sends:
+
+- Every error log entry that has an exception, as a PostHog exception (Error tracking), tagged `app = christsays`,
+  with the HTTP method, the route pattern (like `/api/v1/prayers/{id}`, never the query) and the signed-in user's
+  id. Anything shaped like an email address is masked.
+- Logs at Information and above (Warning and above for ASP.NET itself) to PostHog Logs over OpenTelemetry, as
+  service `christsays-api`. The email sender's log entries are left out because they can hold addresses and codes.
+
+It never sends emails, names, prayer text, prayer wall posts or journal entries. In PostHog, turn on Error tracking
+(exception autocapture) so the exceptions show up.
+
 ### Make yourself an admin
 
 Sign up in the app, then run on the database:
@@ -235,3 +253,5 @@ The API tests load two small chapters from a built-in fixture, so they don't nee
 - Decide whether to require email verification (`App__RequireVerifiedEmail`).
 - A privacy policy page (stores need one; the API already supports `DELETE /api/v1/me`). Prayers are private to
   each account and never shown to anyone else.
+- With PostHog on, the privacy policy also needs to say that error reports and server logs go to PostHog, linked to
+  the account's internal id.

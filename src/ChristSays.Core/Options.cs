@@ -61,3 +61,24 @@ public sealed class BibleOptions
     /// <summary>Where to get the USFM zip. A local file path works too, for a server that can't reach eBible.org.</summary>
     public string SourceUrl { get; set; } = "https://ebible.org/Scriptures/engwebp_usfm.zip";
 }
+
+/// <summary>
+/// The update prompt in the app. Set per platform, for example AppVersion__Ios__Latest=1.2.0. Nothing set means no
+/// prompts at all. Below Latest the app offers an update it can dismiss; below Minimum it shows a screen that only
+/// leads to the store.
+/// </summary>
+public sealed class AppVersionOptions
+{
+    public PlatformVersionOptions Ios { get; set; } = new();
+    public PlatformVersionOptions Android { get; set; } = new();
+}
+
+public sealed class PlatformVersionOptions
+{
+    /// <summary>The newest version in the store, e.g. 1.2.0 (the app's version, not the build number).</summary>
+    public string Latest { get; set; } = "";
+    /// <summary>The oldest version that still works. Older versions must update to go on.</summary>
+    public string Minimum { get; set; } = "";
+    /// <summary>Where the Update button goes: the app's App Store or Play Store link.</summary>
+    public string StoreUrl { get; set; } = "";
+}

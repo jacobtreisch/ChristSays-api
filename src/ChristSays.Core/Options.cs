@@ -48,6 +48,22 @@ public sealed class AppOptions
     public bool RequireVerifiedEmail { get; set; } = false;
     /// <summary>Where to email when a prayer wall post is reported. Empty means no email (reports are still kept).</summary>
     public string ModerationEmail { get; set; } = "";
+
+    // The update prompt (GET /api/v1/app-version). Versions are the store version the app shows, like 1.2.0.
+    // Latest: people on an older version get a dismissible "Update available" pop-up, once per new version.
+    // Minimum: people below it get a full-screen "Please update" they can't get past.
+    // Leave any of them empty and that prompt doesn't show. A value that isn't a version, like a typo, counts as empty.
+    // Same names as Trope Shelf's.
+    public string LatestIosVersion { get; set; } = "";
+    public string MinimumIosVersion { get; set; } = "";
+    public string LatestAndroidVersion { get; set; } = "";
+    public string MinimumAndroidVersion { get; set; } = "";
+    /// <summary>
+    /// Where the Update button goes, for example https://apps.apple.com/app/id1234567890. Empty: the App Store app
+    /// (iOS) or the Play Store page for com.christsays (Android).
+    /// </summary>
+    public string IosStoreUrl { get; set; } = "";
+    public string AndroidStoreUrl { get; set; } = "";
 }
 
 public sealed class BibleOptions
@@ -61,3 +77,4 @@ public sealed class BibleOptions
     /// <summary>Where to get the USFM zip. A local file path works too, for a server that can't reach eBible.org.</summary>
     public string SourceUrl { get; set; } = "https://ebible.org/Scriptures/engwebp_usfm.zip";
 }
+

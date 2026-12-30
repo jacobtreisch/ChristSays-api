@@ -145,22 +145,23 @@ With the key set, the API sends:
 It never sends emails, names, prayer text, prayer wall posts or journal entries. In PostHog, turn on Error tracking
 (exception autocapture) so the exceptions show up.
 
-For the update prompt in the app (skip and the app never asks anyone to update):
+For the update prompt in the app (skip and the app never asks anyone to update). Same names as Trope Shelf:
 
 | Variable | Example | What it does |
 | --- | --- | --- |
-| `AppVersion__Ios__Latest` | `1.1.0` | The newest iPhone version people can get. Anyone on an older version sees an "Update available" pop-up they can close. |
-| `AppVersion__Ios__Minimum` | `1.0.0` | The oldest iPhone version that still works. Anyone older gets a full-screen "Please update" page with only a button to the store. |
-| `AppVersion__Ios__StoreUrl` | `https://apps.apple.com/app/id1234567890` | Where the Update button goes. Take the id from App Store Connect > App Information > Apple ID. While the app is only on TestFlight, a public TestFlight link works too. Empty opens the App Store app. |
-| `AppVersion__Android__Latest` | `1.1.0` | The same for Android |
-| `AppVersion__Android__Minimum` | `1.0.0` | The same for Android |
-| `AppVersion__Android__StoreUrl` | `https://play.google.com/store/apps/details?id=com.christsays` | The same for Android. Empty uses the Play Store page for `com.christsays`. |
+| `App__LatestIosVersion` | `1.1.0` | The newest iPhone version people can get. Anyone on an older version sees an "Update available" pop-up they can close. |
+| `App__MinimumIosVersion` | `1.0.0` | The oldest iPhone version that still works. Anyone older gets a full-screen "Please update" page with only a button to the store. |
+| `App__IosStoreUrl` | `https://apps.apple.com/app/id1234567890` | Where the Update button goes. The number is the Apple ID in App Store Connect > the app > App Information. While the app is only on TestFlight, its public TestFlight link works too. Empty opens the App Store app. |
+| `App__LatestAndroidVersion` | `1.1.0` | The same for Android |
+| `App__MinimumAndroidVersion` | `1.0.0` | The same for Android |
+| `App__AndroidStoreUrl` | `https://play.google.com/store/apps/details?id=com.christsays` | The same for Android. Empty uses the Play Store page for `com.christsays`. |
 
 The versions are the app's version (`version` in the mobile repo's `app.config.ts`, the "1.1.0" people see in the
-store), not the build number. A version that isn't plain numbers and dots (a typo) is ignored, so a mistake shows
-no prompt rather than locking people out, and a minimum above the latest counts as the latest. Change them in
-Coolify and restart the API; no new app build is needed. Set Latest once the new version is live in the store, not
-when you upload it, or people get sent to a store page that still has the old one.
+store), not the build number. A value that isn't plain numbers and dots (a typo) is ignored, so a mistake shows no
+prompt rather than locking people out, and a minimum above the latest counts as the latest. Change them in Coolify
+and restart the API; no new app build is needed (phones may keep the old answer for up to 5 minutes). Set the
+latest version once it's live in the store, not when you upload it, or people get sent to a store page that still
+has the old one.
 
 ### Make yourself an admin
 
@@ -224,7 +225,7 @@ All under `/api/v1`. The daily saying, Ask and the reader work without an accoun
 | `POST /prayers/{id}/prayed`, `POST /prayers/{id}/answered` | "I prayed for this" (counts for the streak) and answered or not, with a note |
 | `GET /me/stats?date=`, `POST /me/checkin` | Streak, last seven days, counts; "I prayed today" without a particular prayer |
 | `GET /saved`, `GET /saved/ids`, `PUT/DELETE /saved/{verseId}` | Saved verses |
-| `GET /app-version?platform=ios` | `{ platform, latestVersion, minimumVersion, storeUrl }` for the update prompt, each null when not set (`platform=android` too) |
+| `GET /app-version` | `{ ios: { latestVersion, minimumVersion, storeUrl }, android: { ... } }` for the update prompt, each null when not set |
 | `/auth/...`, `GET/PATCH/DELETE /me` | Sign-in, exactly as in Trope Shelf |
 
 **Streak days.** The app sends the phone's own date (`yyyy-MM-dd`), so a prayer at 11 PM counts for that day

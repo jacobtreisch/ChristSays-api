@@ -1,19 +1,22 @@
 using Microsoft.Extensions.Options;
 using ChristSays.Core;
-using ChristSays.Core.AppVersion;
+using ChristSays.Core.AppVersions;
 
 namespace ChristSays.Api.Endpoints;
 
-/// <summary>The update prompt: which app versions are current. No account needed, since it's checked before sign-in.</summary>
 internal static class AppVersionEndpoints
 {
     public static void MapAppVersionEndpoints(this RouteGroupBuilder api)
     {
-        // Set by AppVersion__* env vars in Coolify: change them and restart the API, no new app build needed.
-        api.MapGet("/app-version", (string? platform, IOptions<AppVersionOptions> options, HttpContext http) =>
+        // GET /app-version
+        // { ios: { latestVersion, minimumVersion, storeUrl }, android: { ... } }, from the App__Latest*/Minimum*/
+        // *StoreUrl settings in Coolify. No sign-in, since the "Please update" screen has to show before sign-in too.
+        // Any value left unset comes back null, and the app then shows no prompt for it.
+        api.MapGet("/app-version", (HttpContext http, IOptions<AppOptions> app) =>
         {
-            http.Response.Headers.CacheControl = "no-store";
-            return AppVersionService.For(options.Value, platform);
+            // Short, so a changed setting reaches phones within minutes of a restart.
+            http.Response.Headers.CacheControl = "public, max-age=300";
+            return AppVersionInfo.From(app.Value);
         }).RequireRateLimiting("public");
     }
 }

@@ -48,6 +48,22 @@ public sealed class AppOptions
     public bool RequireVerifiedEmail { get; set; } = false;
     /// <summary>Where to email when a prayer wall post is reported. Empty means no email (reports are still kept).</summary>
     public string ModerationEmail { get; set; } = "";
+
+    // The update prompt (GET /api/v1/app-version). Versions are the store version the app shows, like 1.2.0.
+    // Latest: people on an older version get a dismissible "Update available" pop-up, once per new version.
+    // Minimum: people below it get a full-screen "Please update" they can't get past.
+    // Leave any of them empty and that prompt doesn't show. A value that isn't a version, like a typo, counts as empty.
+    // Same names as Trope Shelf's.
+    public string LatestIosVersion { get; set; } = "";
+    public string MinimumIosVersion { get; set; } = "";
+    public string LatestAndroidVersion { get; set; } = "";
+    public string MinimumAndroidVersion { get; set; } = "";
+    /// <summary>
+    /// Where the Update button goes, for example https://apps.apple.com/app/id1234567890. Empty: the App Store app
+    /// (iOS) or the Play Store page for com.christsays (Android).
+    /// </summary>
+    public string IosStoreUrl { get; set; } = "";
+    public string AndroidStoreUrl { get; set; } = "";
 }
 
 public sealed class BibleOptions
@@ -62,23 +78,3 @@ public sealed class BibleOptions
     public string SourceUrl { get; set; } = "https://ebible.org/Scriptures/engwebp_usfm.zip";
 }
 
-/// <summary>
-/// The update prompt in the app. Set per platform, for example AppVersion__Ios__Latest=1.2.0. Nothing set means no
-/// prompts at all. Below Latest the app offers an update it can dismiss; below Minimum it shows a screen that only
-/// leads to the store.
-/// </summary>
-public sealed class AppVersionOptions
-{
-    public PlatformVersionOptions Ios { get; set; } = new();
-    public PlatformVersionOptions Android { get; set; } = new();
-}
-
-public sealed class PlatformVersionOptions
-{
-    /// <summary>The newest version in the store, e.g. 1.2.0 (the app's version, not the build number).</summary>
-    public string Latest { get; set; } = "";
-    /// <summary>The oldest version that still works. Older versions must update to go on.</summary>
-    public string Minimum { get; set; } = "";
-    /// <summary>Where the Update button goes: the app's App Store or Play Store link.</summary>
-    public string StoreUrl { get; set; } = "";
-}

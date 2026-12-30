@@ -28,7 +28,6 @@ public static class ServiceCollectionExtensions
         services.Configure<EmailOptions>(config.GetSection("Email"));
         services.Configure<AppOptions>(config.GetSection("App"));
         services.Configure<BibleOptions>(config.GetSection("Bible"));
-        services.Configure<AppVersionOptions>(config.GetSection("AppVersion"));
 
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<Db>();
